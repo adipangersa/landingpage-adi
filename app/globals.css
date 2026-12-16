@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-navy: #1b2540;
+  --color-amber: #cc7a2b;
+  --color-ink: #111827;
+  --color-soft: #f8f9fb;
+  --color-soft2: #eef1f6;
+  --color-muted: #4a5468;
+  --color-muted2: #5b6478;
+  --color-line: #e3e7ee;
+  --color-peach: #fdefe2;
+  --color-amberdk: #a8580f;
+  --color-ok: #2f7d4f;
+  --color-risk: #c2410c;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-sans); color: var(--color-navy); background: #fff; }
+.card { background: #fff; border-radius: 16px; box-shadow: 0 4px 20px rgba(27,37,64,.08); border: 1px solid var(--color-line); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px; font-weight: 600; transition: transform .15s, background .15s; text-align: center; }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--color-amber); color: #111827; }
+.btn-primary:hover { background: #d98a3d; }
+.btn-secondary { background: var(--color-navy); color: #fff; }
+.btn-outline { border: 2px solid var(--color-navy); color: var(--color-navy); }
+.btn-outline:hover { background: var(--color-navy); color: #fff; }
+:focus-visible { outline: 3px solid var(--color-amber); outline-offset: 2px; }
