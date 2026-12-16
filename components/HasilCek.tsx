@@ -103,7 +103,7 @@ export default function HasilCek({ hasil: h, input, onUlang }: { hasil: Hasil; i
           </div>
           <div className="rounded-2xl bg-navy p-6 text-white md:p-8">
             <h2 className="text-2xl font-bold">Terima kasih, {nama.trim()}</h2>
-            <p className="mt-3 text-white/85">Angka di atas menunjukkan di mana masalahnya. Langkah perbaikan yang tepat bergantung pada kondisi usaha Anda, dan itu yang kita bahas bersama di sesi konsultasi gratis 30 menit.</p>
+            <p className="mt-3 text-white/85">{h.ajakan ?? "Angka di atas menunjukkan di mana masalahnya. Langkah perbaikan yang tepat bergantung pada kondisi usaha Anda, dan itu yang kita bahas bersama di sesi konsultasi gratis 30 menit."}</p>
             <a href={waLink(pesan)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6 w-full sm:w-auto">Konsultasi gratis 30 menit via WhatsApp</a>
           </div>
         </section>

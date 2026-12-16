@@ -48,4 +48,6 @@ export type Hasil = {
   balikModal: number | null; // bulan
   temuan: Temuan[];
   ringkasan: string;
+  ajakan?: string; // kalimat ajakan konsultasi (dari AI)
+  sumber?: "ai" | "kode";
 };

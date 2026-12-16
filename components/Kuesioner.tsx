@@ -41,6 +41,7 @@ export default function Kuesioner() {
   const [f, setF] = useState<F>(awal);
   const [err, setErr] = useState("");
   const [hasil, setHasil] = useState<{ h: Hasil; i: Input } | null>(null);
+  const [loading, setLoading] = useState(false);
   const set = <K extends keyof F>(k: K, v: F[K]) => { setF((p) => ({ ...p, [k]: v })); setErr(""); };
   const toggleKanal = (k: string) => set("kanal", f.kanal.includes(k) ? f.kanal.filter((x) => x !== k) : [...f.kanal, k]);
 
@@ -52,12 +53,24 @@ export default function Kuesioner() {
     () => (!f.masalah ? "Pilih masalah terbesar." : ""),
   ], [f]);
 
-  function lanjut() {
+  async function lanjut() {
+    if (loading) return;
     const e = cek[step]();
     if (e) return setErr(e);
     if (step < 4) { setStep(step + 1); window.scrollTo({ top: 0 }); return; }
     const i: Input = { jenis: f.jenis, tahap: f.tahap as Input["tahap"], modal: angka(f.modal), omzet: angka(f.omzet), harga: angka(f.harga), hpp: angka(f.hpp), sewa: angka(f.sewa), gaji: angka(f.gaji), kanal: f.kanal, masalah: f.masalah };
-    setHasil({ h: hitung(i), i });
+    setLoading(true);
+    let h: Hasil;
+    try {
+      const r = await fetch("/api/analisis", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(i) });
+      if (r.status === 400) { setErr((await r.json()).error || "Data tidak valid."); setLoading(false); return; }
+      if (!r.ok) throw new Error("gagal");
+      h = await r.json();
+    } catch {
+      h = { ...hitung(i), sumber: "kode" }; // server tidak terjangkau: pakai hitungan di browser
+    }
+    setLoading(false);
+    setHasil({ h, i });
     window.scrollTo({ top: 0 });
   }
 
@@ -98,7 +111,7 @@ export default function Kuesioner() {
 
         <div className="flex gap-3">
           {step > 0 && <button type="button" onClick={() => { setStep(step - 1); setErr(""); }} className="btn btn-outline">Kembali</button>}
-          <button type="submit" className="btn btn-primary flex-1">{step === 4 ? "Lihat hasil" : "Lanjut"}</button>
+          <button type="submit" disabled={loading} className="btn btn-primary flex-1 disabled:opacity-70">{loading ? "Menganalisis usaha Anda..." : step === 4 ? "Lihat hasil" : "Lanjut"}</button>
         </div>
       </form>
     </div>
